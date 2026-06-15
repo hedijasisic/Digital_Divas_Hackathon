@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>SafeHer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="screen-landing" class="screen active">
+  <div class="landing-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="landing-content">
+    <div class="badge-pill">🛡️ SafeHer</div>
+    <div class="landing-hero">
+      <h1 class="landing-title">Koliko si zaista<br/><span class="highlight">sigurna online?</span></h1>
+      <p class="landing-sub">Svaki dan se hiljade djevojaka suoče s lažnim profilima,
+        prevarama i manipulacijom na internetu.
+        Provjeri za samo 2 minute.</p>
+    </div>
+    <div class="landing-cta">
+      <button class="btn-hero" onclick="startQuiz()">
+        <span>▶  Započni test</span>
+        <!--<span class="btn-arrow">→</span>-->
+      </button>
+      <div class="landing-secondary-btns">
+        <button class="btn-secondary" onclick="showScreen('screen-parent')">👩‍👧 Roditeljski mod</button>
+        <button class="btn-secondary btn-panic" onclick="showScreen('screen-panic')">🆘 Panik mod</button>
+      </div>
+    </div>
+    <div class="landing-stats">
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Realni scenariji</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <span class="stat-num">2 min</span>
+        <span class="stat-label">Trajanje testa</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Besplatno</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KVIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="ig-topbar">
+    <button class="ig-back" onclick="showScreen('screen-landing')" title="Nazad na početnu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="ig-profile-info">
+      <div class="ig-avatar-wrap">
+        <div class="ig-avatar" id="ig-avatar"></div>
+        <div class="ig-online-dot"></div>
+      </div>
+      <div>
+        <div class="ig-username" id="ig-username">-</div>
+        <div class="ig-active">Aktivan/a sada</div>
+      </div>
+    </div>
+    <div class="ig-actions">
+      <div class="ig-progress-wrap">
+        <div class="ig-progress-bar" id="ig-progress-bar"></div>
+      </div>
+      <span class="ig-score-pill" id="ig-score-pill">1 / 3</span>
+    </div>
+  </div>
+
+  <div class="warnings-strip" id="warnings-strip"></div>
+
+  <div class="ig-chat" id="ig-chat">
+    <div class="ig-day-label">Danas</div>
+  </div>
+
+  <div class="ig-typing-row" id="ig-typing-row" style="display:none">
+    <div class="ig-avatar-sm" id="ig-typing-avatar"></div>
+    <div class="ig-typing-bubble">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="ig-reply-area" id="ig-reply-area"></div>
+
+  <div class="feedback-overlay" id="feedback-overlay">
+    <div class="feedback-sheet">
+      <div class="feedback-emoji" id="fb-emoji"></div>
+      <h3 id="fb-title"></h3>
+      <p id="fb-text"></p>
+      <div class="fb-flags" id="fb-flags"></div>
+      <button class="btn-hero full-w" onclick="nextScenario()">
+        <span id="fb-next-label">Sljedeći scenarij →</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- REZULTATI -->
+<div id="screen-result" class="screen">
+  <div class="result-wrap">
+    <div class="page-header-bar" style="border-radius:var(--radius) var(--radius) 0 0;margin-bottom:-4px">
+      <button class="back-btn" onclick="showScreen('screen-landing')">← Nazad na početnu</button>
+    </div>
+    <div class="result-top">
+      <div class="result-ring" id="result-ring">
+        <svg viewBox="0 0 120 120" class="ring-svg">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(108,99,168,0.12)" stroke-width="10"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--primary)" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+            id="ring-circle" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="ring-inner">
+          <span id="result-num">0</span>
+          <small>/10</small>
+        </div>
+      </div>
+      <div class="result-meta">
+        <div class="risk-chip" id="risk-chip"></div>
+        <h2 id="result-headline">Tvoj rezultat</h2>
+        <p id="result-feedback" class="result-fb-text"></p>
+      </div>
+    </div>
+    <div class="result-breakdown" id="result-breakdown"></div>
+    <div class="result-personal" id="result-personal">
+      <h4>🧠 Personalizovana analiza</h4>
+      <div id="personal-msgs"></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-hero full-w" onclick="startQuiz()">🔁 Ponovi test</button>
+      <div class="result-row-btns">
+        <button class="btn-secondary flex1" onclick="shareResult()">📤 Podijeli</button>
+        <button class="btn-secondary flex1" onclick="showScreen('screen-panic')">🆘 Panik mod</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PANIK MOD -->
+<div id="screen-panic" class="screen">
+  <div class="page-header-bar">
+    <button class="back-btn" onclick="showScreen('screen-landing')">← Nazad</button>
+    <h2>🆘 Panik mod</h2>
+    <p>Odaberi šta ti se desilo da dobiješ konkretnu pomoć odmah.</p>
+  </div>
+
+  <div id="panic-selector" class="panic-selector-grid">
+    <button class="panic-choice" onclick="showPanicSolution('hakovan')">
+      <span class="pc-icon">🔓</span>
+      <span>Hakovan/a mi je nalog</span>
+    </button>
+    <button class="panic-choice" onclick="showPanicSolution('uznemiravanje')">
+      <span class="pc-icon">😰</span>
+      <span>Neko me uznemiruje</span>
+    </button>
+    <button class="panic-choice" onclick="showPanicSolution('fotografija')">
+      <span class="pc-icon">📸</span>
+      <span>Dijele moju fotografiju</span>
+    </button>
+    <button class="panic-choice" onclick="showPanicSolution('srela')">
+      <span class="pc-icon">👤</span>
+      <span>Stranac traži da se nađemo</span>
+    </button>
+    <button class="panic-choice" onclick="showPanicSolution('prevara')">
+      <span class="pc-icon">💸</span>
+      <span>Pala sam na prevaru / scam</span>
+    </button>
+    <button class="panic-choice" onclick="showPanicSolution('lozinka')">
+      <span class="pc-icon">🔑</span>
+      <span>Neko ima moju lozinku</span>
+    </button>
+  </div>
+
+  <div id="panic-solution" class="panic-solution" style="display:none">
+    <button class="btn-back-panic" onclick="resetPanic()">← Nazad na izbor</button>
+    <div id="panic-solution-content"></div>
+    <div class="emergency-bar">
+      <div class="emg-title">☎️ Hitni kontakti - BiH</div>
+      <div class="emg-numbers">
+        <span>🚨 Policija <strong>122</strong></span>
+        <span>🏥 Hitna <strong>124</strong></span>
+        <span>🧠 Dječija linija <strong>1264</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RODITELJSKI MOD -->
+<div id="screen-parent" class="screen">
+  <div class="page-header-bar">
+    <button class="back-btn" onclick="showScreen('screen-landing')">← Nazad</button>
+    <h2>👩‍👧 Za roditelje</h2>
+    <p>Kratki vodič za zaštitu vašeg djeteta na internetu.</p>
+  </div>
+  <div class="parent-body">
+    <div class="parent-safety-widget">
+      <div class="safety-left">
+        <h3>✅ Provjeri sada</h3>
+        <label class="check-row">
+          <input type="checkbox" class="safety-cb" onchange="updateSafety()"/> Djetetov profil je <strong>privatan</strong>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="safety-cb" onchange="updateSafety()"/> Zna prepoznati <strong>lažni profil</strong>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="safety-cb" onchange="updateSafety()"/> Zna šta je <strong>phishing</strong>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="safety-cb" onchange="updateSafety()"/> Ne dijeli <strong>adresu ni lokaciju</strong>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" class="safety-cb" onchange="updateSafety()"/> Zna kome se <strong>obratiti za pomoć</strong>
+        </label>
+      </div>
+      <div class="safety-right">
+        <div class="safety-meter-wrap">
+          <div class="safety-ring-wrap">
+            <svg viewBox="0 0 120 120" class="safety-ring-svg">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(108,99,168,0.12)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--secondary)" stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="314"
+                stroke-dashoffset="314"
+                id="safety-ring-circle"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="safety-ring-inner">
+              <span id="safety-pct">0%</span>
+              <small>sigurno</small>
+            </div>
+          </div>
+          <div class="safety-label" id="safety-label">Počnite označavati ✓</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="parent-card">
+      <h3>💬 Razgovor s djetetom</h3>
+      <div class="parent-tip">
+        <strong>Pitaj, ne predaj.</strong>
+        <p>"Jesi li ikad dobila čudnu poruku od nekoga koga ne poznaješ?"</p>
+      </div>
+      <div class="parent-tip">
+        <strong>Ne kažnjavaj iskrenost.</strong>
+        <p>Ako dijete zna da neće biti kažnjeno, doći će po pomoć mnogo brže.</p>
+      </div>
+      <div class="parent-tip">
+        <strong>Upoznaj se s aplikacijama.</strong>
+        <p>Instagram, TikTok, Snapchat - instaliraj ih i vidi kako funkcionišu.</p>
+      </div>
+      <div class="parent-tip">
+        <strong>Pravila - zajedno.</strong>
+        <p>"Bez telefona za stolom" ili "bez ekrana iza 22h" - dogovorite se skupa, ne nameći.</p>
+      </div>
+    </div>
+
+    <div class="parent-cta-card">
+      <p>Uradi test <em>zajedno</em> s djetetom i razgovarajte o rezultatima 👇</p>
+      <button class="btn-hero full-w" onclick="startQuiz()">Počni test s djetetom</button>
+    </div>
+  </div>
+</div>
+
+<script src="firebase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
